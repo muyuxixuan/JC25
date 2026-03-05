@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JC-25 Tongkat Selfie Bluetooth - Hands-Free · Kawalan Bluetooth</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Theme: Tech Black + Vitality Orange */
+            --primary: #ff6600;
+            --secondary: #1a1a1a;
+            --text-dark: #333;
+            --text-light: #666;
+            --bg-light: #f4f4f4;
+            --white: #ffffff;
+            --shadow: 0 8px 25px rgba(0,0,0,0.1);
+            --radius: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        header {
+            background: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo i { color: var(--primary); }
+
+        /* Main Product Section */
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+        
+        /* Gallery */
+        .gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .main-img-box {
+            width: 100%;
+            height: 450px;
+            background: #f9f9f9;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid #eee;
+            cursor: pointer; /* Add cursor pointer to indicate clickable */
+        }
+        
+        .main-img-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+        
+        .main-img-box:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Product Info */
+        .info h1 {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+        
+        .slogan {
+            display: inline-block;
+            background: rgba(255, 102, 0, 0.1);
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        
+        .description {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+        }
+        
+        .price-tag {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+        }
+        
+        .currency {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-right: 2px;
+        }
+
+        /* Specs List */
+        .specs {
+            margin-bottom: 35px;
+        }
+
+        .spec-item {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+            color: var(--text-light);
+        }
+
+        .spec-item strong {
+            color: var(--text-dark);
+        }
+
+        /* Features List */
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+        
+        .feature-item {
+            display: flex;
+            gap: 15px;
+            background: #fcfcfc;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .feature-icon {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            min-width: 40px;
+            text-align: center;
+        }
+        
+        .feature-text h3 {
+            font-size: 1.1rem;
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+        
+        .feature-text p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Action Buttons */
+        .actions {
+            display: flex;
+            gap: 15px;
+            margin-top: auto;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 18px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-buy {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 102, 0, 0.3);
+        }
+        
+        .btn-buy:hover {
+            background: #e65c00;
+            transform: translateY(-2px);
+        }
+        
+        .btn-cart {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-cart:hover {
+            background: #333;
+            transform: translateY(-2px);
+        }
+
+        /* Modal for Image Zoom */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #bbb;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+                gap: 25px;
+            }
+            .main-img-box {
+                height: 350px;
+            }
+            .info h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <a href="#" class="logo">
+            <i class="fas fa-mobile-alt"></i> HaiLoka
+        </a>
+        <div style="font-size: 1.2rem; color: var(--secondary); cursor:pointer;"><i class="fas fa-shopping-bag"></i></div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="product-grid">
+        <!-- Gallery Section -->
+        <div class="gallery">
+            <div class="main-img-box" onclick="openModal()">
+                <img id="mainImage" src="jc25.jpg" alt="JC-25 Tongkat Selfie Bluetooth">
+            </div>
+        </div>
+
+        <!-- Info Section -->
+        <div class="info">
+            <div class="slogan">✨ Kawalan Bluetooth · Dudukan Stabil ✨</div>
+            <h1>JC-25 Tongkat Selfie Bluetooth</h1>
+            <p class="description">
+                Direka bentuk untuk penggunaan harian. Tahan lama, praktikal, dan mudah alih—tongkat selfie ini membantu membebaskan tangan anda di mana sahaja anda pergi.
+            </p>
+            
+            <div class="price-tag">
+                <span class="currency">RM</span>19.99
+            </div>
+
+            <div class="specs">
+                <div class="spec-item"><strong>Warna:</strong> Hitam, Putih</div>
+                <div class="spec-item"><strong>Saiz Pakej:</strong> 8 * 4.5 * 13cm (3.15 * 1.77 * 5.12in)</div>
+                <div class="spec-item"><strong>Berat Pakej:</strong> 140g</div>
+            </div>
+
+            <div class="features">
+                <!-- Feature 1 -->
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-sync-alt"></i></div>
+                    <div class="feature-text">
+                        <h3>Reka Bentuk Pusing 360</h3>
+                        <p>Kayu swafoto mini mempunyai kepala berputar 360, membolehkan anda menangkap sudut video foto. Fleksibiliti memastikan anda boleh mencapai tangkapan yang sempurna setiap satu, sama ada anda mengambil swafoto foto berkumpulan.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <div class="feature-text">
+                        <h3>Keserasian Universal Mudah Alih</h3>
+                        <p>Direka untuk--go use, selfie stick adalah padat ringan, menjadikannya mudah untuk membawa beg anda. Ia serasi secara universal dengan kamera telefon pintar, memastikan anda boleh menggunakannya dengan peranti kegemaran anda.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-arrows-alt-h"></i></div>
+                    <div class="feature-text">
+                        <h3>Boleh Dilaraskan Boleh Dipanjangkan</h3>
+                        <p>Kayu swafoto boleh dipanjangkan kepada pelbagai panjang, membolehkan anda melaraskan jarak untuk menangkap tangkapan sudut lebar dari dekat. ciri boleh dipanjangkan menyediakan serba boleh untuk keperluan fotografi yang berbeza, landskap indah kepada potret intim.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fab fa-bluetooth-b"></i></div>
+                    <div class="feature-text">
+                        <h3>Kesambungan Bluetooth</h3>
+                        <p>Dilengkapi dengan fungsi Bluetooth, kayu swafoto membolehkan anda mengambil foto memulakan rakaman video dari jauh dengan menekan butang. sambungan wayarles memastikan kemudahan penggunaan, menghapuskan keperluan untuk menekan manual pemasa.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-camera"></i></div>
+                    <div class="feature-text">
+                        <h3>Tripod Atas Meja Stabil</h3>
+                        <p>Kayu swafoto boleh ditukar dengan mudah menjadi tripod atas meja yang stabil dengan empat kaki, menjadikannya sesuai untuk tangkapan bebas tangan, panggilan video, vlogging. fungsi dwi menjadikannya aksesori penting untuk pengembara, menyediakan peranti padat kemudahan kestabilan.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-cart">
+                    <i class="fas fa-cart-plus"></i> Tambah ke Troli
+                </button>
+                <button class="btn btn-buy">
+                    Beli Sekarang
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Structure -->
+<div id="imageModal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img class="modal-content" id="modalImage">
+</div>
+
+<script>
+    function openModal() {
+        var modal = document.getElementById('imageModal');
+        var modalImg = document.getElementById('modalImage');
+        var mainImg = document.getElementById('mainImage');
+        modal.style.display = "flex";
+        modalImg.src = mainImg.src;
+    }
+
+    function closeModal() {
+        var modal = document.getElementById('imageModal');
+        modal.style.display = "none";
+    }
+
+    // Close modal when clicking outside the image
+    window.onclick = function(event) {
+        var modal = document.getElementById('imageModal');
+        if (event.target == modal) {
+            closeModal();
+        }
+    }
+</script>
+
+</body>
+</html>
